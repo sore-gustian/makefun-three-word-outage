@@ -10,7 +10,8 @@ LINE = "Certificate Expired Quietly (Dave retired in 2019)"
 
 
 def main() -> None:
-    assert len(LINE) <= 140
+    # Form first: exactly three words, then the parenthetical reason.
+    assert len(LINE) <= 140 and LINE.endswith(")")
     assert len(LINE.split(" (")[0].split()) == 3
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
